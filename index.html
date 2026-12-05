@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy notice: AFCBUY1 buyer probe</title>
+<style>
+  body { font: 16px/1.55 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin-top: 1.6rem; }
+</style>
+</head>
+<body>
+<h1>Privacy notice: AFCBUY1 buyer probe</h1>
+<p>Last updated: 2026-12-05</p>
+
+<p>AFCBUY1 is a small command-line diagnostic tool. It is used only by its owner, on the owner's own computer, to check whether the owner's own eBay purchase history can be read through eBay's API. It is not a website or a service, and it is not offered to anyone else. It has no users other than its owner.</p>
+
+<h2>Data received from eBay</h2>
+<p>With the owner's explicit consent on eBay's own sign-in page, the tool makes one request to eBay's Trading API call GetOrders, as the buyer, for the last 30 days, first page, at most 5 orders. The request does not ask eBay to leave anything out, so eBay's response may contain the full order details eBay returns for those orders. That can include names, shipping addresses, item titles and order identifiers. The response is received into the computer's memory only, up to a size limit of 1 MB.</p>
+
+<h2>Data extracted and displayed</h2>
+<p>From the received response the tool extracts only: order created date, order status, order total and currency, and whether each order has transactions, tracking information or refund information. Names, addresses, item titles and order identifiers are not extracted, displayed or kept; they are discarded with the rest of the response when the process ends.</p>
+
+<h2>Data stored</h2>
+<p>None. The tool writes no file, uses no database and sends nothing to any server other than eBay (the authorization-code exchange and the single GetOrders request). Everything it holds exists only in the running process and is gone when the process ends.</p>
+
+<h2>Terminal output</h2>
+<p>The tool prints a diagnostic summary to the owner's terminal: outcome, counts and, if the owner asks for it, created date, status and total per order. That text stays in the owner's terminal window. Secrets such as codes and tokens are redacted from anything the tool prints.</p>
+
+<h2>Tokens and credentials</h2>
+<p>The application's secret key and the post-consent address are typed hidden, held in memory only, and never put in command arguments, files or logs. eBay returns a short-lived access token (about two hours), which is used for the one request and not saved. eBay also returns a long-lived refresh token. The tool never reads, saves or uses it.</p>
+
+<h2>The authorization that remains at eBay</h2>
+<p>Consenting creates an authorization grant in the owner's eBay account. The tool does not remove it. The grant stays there until the owner revokes it, even though the tool discarded the refresh token.</p>
+
+<h2>Revoking access</h2>
+<p>The owner can remove the grant at any time in their eBay account, in the settings that list apps authorized to access the account (eBay's menu names may change). Without a saved token, the tool cannot access anything further.</p>
+
+<h2>Sharing, selling, advertising</h2>
+<p>The tool does not share, sell or use eBay data for advertising, and it does not combine it with any other system.</p>
+
+<h2>Contact</h2>
+<p>Questions about this notice: <a href="mailto:atlantafinecars10@gmail.com">atlantafinecars10@gmail.com</a></p>
+</body>
+</html>
