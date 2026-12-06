@@ -3,41 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy notice: AFCBUY1 buyer probe</title>
+<title>Privacy notice: AFCBUY1 eBay order records</title>
 <style>
-  body { font: 16px/1.55 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  body { font: 16px/1.55 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
   h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin-top: 1.6rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; } th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
 </style>
 </head>
 <body>
-<h1>Privacy notice: AFCBUY1 buyer probe</h1>
-<p>Last updated: 2026-12-05</p>
+<h1>Privacy notice: AFCBUY1 eBay order records</h1>
+<p>Last updated: 2026-12-06</p>
 
-<p>AFCBUY1 is a small command-line diagnostic tool. It is used only by its owner, on the owner's own computer, to check whether the owner's own eBay purchase history can be read through eBay's API. It is not a website or a service, and it is not offered to anyone else. It has no users other than its owner.</p>
+<p>AFCBUY1 is a private program that its owner runs on the owner's own computer. It reads the owner's own eBay purchases and sales through eBay's API, keeps selected fields on that computer, lists them, and writes PDF reports for the owner. It is not a website or a service, it is not offered to anyone else, and it has no users other than its owner. It never buys, sells, bids, pays, refunds, cancels, sends messages or changes anything at eBay.</p>
 
-<h2>Data received from eBay</h2>
-<p>With the owner's explicit consent on eBay's own sign-in page, the tool makes one request to eBay's Trading API call GetOrders, as the buyer, for the last 30 days, first page, at most 5 orders. The request does not ask eBay to leave anything out, so eBay's response may contain the full order details eBay returns for those orders. That can include names, shipping addresses, item titles and order identifiers. The response is received into the computer's memory only, up to a size limit of 1 MB.</p>
+<h2>Whose eBay accounts</h2>
+<p>Only eBay accounts the owner controls. The owner may connect more than one of their own eBay accounts. Each account is connected through eBay's own sign-in and consent page, and the program uses an account only after eBay itself confirms which account signed in. The records of each account are kept separately, so one account's records are never listed under another.</p>
 
-<h2>Data extracted and displayed</h2>
-<p>From the received response the tool extracts only: order created date, order status, order total and currency, and whether each order has transactions, tracking information or refund information. Names, addresses, item titles and order identifiers are not extracted, displayed or kept; they are discarded with the rest of the response when the process ends.</p>
+<h2>What is requested from eBay</h2>
+<p>For each connected account, when the owner starts a fetch and for a date range the owner chooses: the owner's purchases (eBay Trading API call GetOrders, as the buyer), the owner's sales (eBay Sell Fulfillment API orders and their shipping fulfilments, as the seller), and eBay's identity call that tells the program which account signed in. eBay's answers can contain personal data that the program does not keep, for example names, postal addresses, e-mail addresses and phone numbers of buyers or of the owner. The program reads only the fields listed below from each answer and discards the rest without storing it.</p>
 
-<h2>Data stored</h2>
-<p>None. The tool writes no file, uses no database and sends nothing to any server other than eBay (the authorization-code exchange and the single GetOrders request). Everything it holds exists only in the running process and is gone when the process ends.</p>
+<h2>What is stored, and whether it is personal data</h2>
+<table>
+<tr><th>Stored</th><th>Personal data?</th></tr>
+<tr><td><strong>For each connected account:</strong> eBay's user id and eBay user name for that account, a label the owner chooses, connection state, and the time of the last fetch</td><td>Yes: identifiers of the owner's own eBay account(s). The user id is what ties records to the account.</td></tr>
+<tr><td><strong>Purchases:</strong> eBay order reference, item titles and quantities, <strong>the seller's eBay user name</strong>, order and payment dates and status, amounts (item, shipping, tax, total) and currency, carrier and tracking numbers, delivery dates, refund amounts, as eBay returns them</td><td>Yes: the seller's eBay user name is an identifier of another eBay user; order references and tracking numbers can be linked to a person by eBay and by carriers. Names and postal addresses of the seller or of the owner are not stored.</td></tr>
+<tr><td><strong>Sales:</strong> eBay order reference, item titles, SKU and quantities, order and payment dates and status, amounts and currency, fulfilment status, carrier and tracking numbers and shipped dates, refund amounts, as eBay returns them</td><td>Yes, indirectly. The program does <strong>not</strong> store the buyer's name, postal address, e-mail address, phone number, eBay user name or eBay user id. It stores, with each Sales order, only a <strong>one-way hash of the buyer's eBay user name</strong> (see the last row), so that the order can be found and erased if eBay reports that buyer as deleted. The order reference and tracking number are identifiers that eBay and carriers can link to a buyer, so the records should be treated as personal data.</td></tr>
+<tr><td><strong>Action log:</strong> which owner action happened and when (for example "fetched purchases", "erased a deleted user"), and which connection it concerned</td><td>Contains no order contents; it names the program user (the owner).</td></tr>
+<tr><td><strong>One-way hashes of eBay user names and user ids</strong>: (a) with each Sales order, the hash of the buyer's user name; (b) in a separate deletion record, the hashes of the user names and user ids of people eBay has reported as deleted, with eBay's notification ids, dates and the outcome</td><td>Pseudonymous, not anonymous: a hash cannot be read back, but whoever knows a user name can recompute and recognise it. The deletion record is kept indefinitely; the buyer hash stays with the order until the order is deleted.</td></tr>
+</table>
+<p>Not requested and not stored: fees, payouts, costs, profit, payment card or bank details, passwords. No artificial-intelligence service is used.</p>
+<p>All of this is kept in a database on the owner's computer, in a folder of its own, which is not part of the owner's ordinary business backups. The owner may make encrypted copies of that database (protected by a passphrase only the owner knows). The owner decides where such copies are kept and is responsible for them.</p>
+<p>Records are kept until the owner deletes an account's history in the program, or until a deletion notice from eBay requires them to be erased (below). No other retention period is applied automatically.</p>
 
-<h2>Terminal output</h2>
-<p>The tool prints a diagnostic summary to the owner's terminal: outcome, counts and, if the owner asks for it, created date, status and total per order. That text stays in the owner's terminal window. Secrets such as codes and tokens are redacted from anything the tool prints.</p>
+<h2>Reports</h2>
+<p>PDF reports are produced on request for the owner and are not kept by the program. They contain the stored fields above for the chosen period. Copies the owner saves are the owner's to manage.</p>
 
 <h2>Tokens and credentials</h2>
-<p>The application's secret key and the post-consent address are typed hidden, held in memory only, and never put in command arguments, files or logs. eBay returns a short-lived access token (about two hours), which is used for the one request and not saved. eBay also returns a long-lived refresh token. The tool never reads, saves or uses it.</p>
+<p>The application's secret key and the long-lived authorization eBay issues for each connected account are stored on the owner's computer, encrypted with Windows' own per-user protection. They are never shown, never written to logs, and never included in any backup or sent anywhere except to eBay. Short-lived access tokens are held in memory only.</p>
 
-<h2>The authorization that remains at eBay</h2>
-<p>Consenting creates an authorization grant in the owner's eBay account. The tool does not remove it. The grant stays there until the owner revokes it, even though the tool discarded the refresh token.</p>
-
-<h2>Revoking access</h2>
-<p>The owner can remove the grant at any time in their eBay account, in the settings that list apps authorized to access the account (eBay's menu names may change). Without a saved token, the tool cannot access anything further.</p>
+<h2>eBay account-deletion notifications</h2>
+<p>eBay requires applications that keep eBay user data to receive notices when an eBay user asks to be deleted, and to delete that person's data. Because the program on the owner's computer accepts no connections from the internet, eBay sends these notices to a small public relay that the owner runs on Cloudflare (a Worker with a database).</p>
+<p><strong>What the relay holds:</strong> each notice exactly as eBay sent it: eBay's notification id and dates, the deleted person's eBay user name and/or user id, eBay's opaque account token, and eBay's cryptographic signature. It holds no orders, no connected-account details and none of the owner's records. <em>Configuration secrets</em> are separate from notification data: the relay has an endpoint-verification secret (the verification token the owner registers with eBay, used only to answer eBay's address check) and a one-way hash of the pull token that lets the owner's computer collect notices (not the pull token itself). It does not store eBay application (client) secrets or any eBay sign-in authorization (OAuth) token. The relay program writes no logs. Cloudflare, as the host, may process technical request data (such as network addresses) under its own terms, and its database provider keeps point-in-time history for a short period (seven days on the plan used) that the owner cannot shorten. After the owner's computer confirms it has handled a notice, the relay deletes its copy.</p>
+<p><strong>What the owner's computer does:</strong> it collects the notices, checks eBay's signature on each, and then:</p>
+<ul>
+<li>erases the named person from the stored records: if the person is one of the owner's own connected accounts, everything stored for that account; if the person is a seller named in stored purchases, the seller's user name in those records; if the person is a buyer in imported Sales, those Sales orders are deleted entirely (order reference, items, amounts and tracking), and the same person's orders are not stored again by a later fetch;</li>
+<li>keeps only the one-way fingerprints described in the table above, so that the person is not stored again by a later fetch or brought back from an older copy;</li>
+<li>tells the relay to delete its copy.</li>
+</ul>
+<p><strong>What can and cannot be matched:</strong> eBay identifies a deleted person by user name and/or user id, and for some people only the user id. The Sales answer names a buyer by user name only, so a Sales buyer can be matched only when the notice carries a user name; when it does not, the program records that stored Sales buyers could not be matched and the owner is told. Sales orders stored before the buyer hash existed are matched only after their period has been fetched again. The program applies no legal-retention exemption: if the owner is required to keep their own sales records (for example for tax), that is a decision for the owner outside this program, and deleted orders disappear from its reports.</p>
+<p><strong>Limits of erasure:</strong> erasure overwrites the data in the database, its logs and the program's own working copies on the owner's computer. Copies the owner made elsewhere (saved PDFs, screenshots, other encrypted backups) are outside the program's reach and are removed by the owner; the owner has a command that cleans older encrypted backups. The computer's disk and operating system may keep traces below the file level (for example snapshots or flash-storage remnants) that a program cannot remove.</p>
 
 <h2>Sharing, selling, advertising</h2>
-<p>The tool does not share, sell or use eBay data for advertising, and it does not combine it with any other system.</p>
+<p>The order and purchase records stay on the owner's computer; they are not sent to Cloudflare or to any other party, and they are not sold, used for advertising or combined with any other system. Data does pass to or through these parties: <strong>eBay</strong> (the source: the program sends it requests carrying the owner's authorization and the chosen date range), and <strong>Cloudflare</strong>, which hosts the deletion relay and so processes deletion notices (the deleted person's eBay user name and/or user id and eBay's account token) and technical request data on its network, under its own terms and as described above.</p>
+
+<h2>Revoking access and deleting data</h2>
+<p>Connecting an account creates an authorization at eBay. Disconnecting in the program removes the program's saved authorization but does not remove the grant at eBay; the owner can remove it at any time in their eBay account, in the settings that list apps authorized to access the account (eBay's menu names may change). Without a saved authorization the program cannot access anything further. The owner can delete an account's stored history in the program at any time.</p>
 
 <h2>Contact</h2>
 <p>Questions about this notice: <a href="mailto:atlantafinecars10@gmail.com">atlantafinecars10@gmail.com</a></p>
